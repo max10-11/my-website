@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Room</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#home" aria-label="回到首页">
+          <span class="brand-mark">O</span>
+          <span>Our Room</span>
+        </a>
+        <nav class="nav-links" aria-label="情侣空间导航">
+          <a href="#memories">回忆</a>
+          <a href="#plans">约会</a>
+          <a href="#wishes">心愿</a>
+          <a href="#letters">留言</a>
+        </nav>
+        <button class="icon-button" id="themeToggle" type="button" aria-label="切换夜间模式">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3.2a8.8 8.8 0 1 0 8.8 8.8A6.7 6.7 0 0 1 12 3.2Z" />
+          </svg>
+        </button>
+      </header>
+
+      <main>
+        <section class="hero" id="home">
+          <div class="hero-copy">
+            <p class="date-line">第 <span id="daysTogether">520</span> 天在一起</p>
+            <h1>把只属于我们的小宇宙，认真收藏起来。</h1>
+            <p class="hero-text">这里放相册、约会计划、愿望清单和每天想说的话。安静一点，甜一点，像两个人共同整理的一盏灯。</p>
+            <div class="hero-actions">
+              <a class="primary-action" href="#letters">写一句话</a>
+              <a class="secondary-action" href="#memories">看看回忆</a>
+            </div>
+          </div>
+          <div class="orbit-card" aria-label="情侣空间概览">
+            <div class="photo-stack">
+              <figure class="memory-photo photo-one">
+                <span>第一次旅行</span>
+              </figure>
+              <figure class="memory-photo photo-two">
+                <span>晚风和奶茶</span>
+              </figure>
+              <figure class="memory-photo photo-three">
+                <span>下次见面</span>
+              </figure>
+            </div>
+            <div class="pulse-note">
+              <span>今晚 21:30</span>
+              <strong>一起看电影</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="sync-panel" aria-label="同步状态">
+          <div>
+            <span id="syncStatus">离线保存</span>
+            <strong id="roomName">房间：our-room</strong>
+          </div>
+          <button class="secondary-action compact" id="copyShareLink" type="button">复制共享链接</button>
+        </section>
+
+        <section class="quick-panel" aria-label="今日情侣空间摘要">
+          <article>
+            <span class="panel-icon">♡</span>
+            <p>今日心情</p>
+            <strong id="moodText">想马上见你</strong>
+          </article>
+          <article>
+            <span class="panel-icon">✦</span>
+            <p>下一件事</p>
+            <strong id="nextPlanText">周六海边散步</strong>
+          </article>
+          <article>
+            <span class="panel-icon">⌁</span>
+            <p>共同目标</p>
+            <strong>攒一次秋天旅行</strong>
+          </article>
+        </section>
+
+        <section class="section-grid" id="memories">
+          <div class="section-heading">
+            <p>Memory Wall</p>
+            <h2>回忆会慢慢长成地图。</h2>
+          </div>
+          <div class="memory-grid">
+            <article class="memory-item wide">
+              <span>2026.02.14</span>
+              <h3>把同一杯热可可喝到见底</h3>
+              <p>那天很冷，但我们走了很久，路灯像一串很慢的星星。</p>
+            </article>
+            <article class="memory-item image-tile">
+              <span>相册</span>
+              <h3>36 张</h3>
+            </article>
+            <article class="memory-item">
+              <span>小事</span>
+              <h3>她笑到停不下来</h3>
+              <p>原因是一句很笨的谐音梗。</p>
+            </article>
+            <article class="memory-item dark">
+              <span>收藏</span>
+              <h3>两张电影票</h3>
+              <p>还有一张写着“下次还坐这排”的便签。</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="plans" id="plans">
+          <div class="section-heading">
+            <p>Date Planner</p>
+            <h2>下一次见面，也值得好好期待。</h2>
+          </div>
+          <div class="planner-layout">
+            <div class="calendar-card">
+              <div class="calendar-head">
+                <button class="icon-button small" type="button" aria-label="上个月">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>
+                </button>
+                <strong>May 2026</strong>
+                <button class="icon-button small" type="button" aria-label="下个月">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+                </button>
+              </div>
+              <div class="calendar-grid" aria-label="约会日历">
+                <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+                <button>18</button><button>19</button><button class="today">20</button><button>21</button><button>22</button><button class="marked">23</button><button>24</button>
+              </div>
+              <form class="plan-form" id="planForm">
+                <input id="planDate" type="text" maxlength="5" placeholder="05.23" aria-label="约会日期" />
+                <input id="planTitle" type="text" maxlength="18" placeholder="约会标题" aria-label="约会标题" />
+                <textarea id="planDetail" maxlength="50" placeholder="写一点期待"></textarea>
+                <button class="primary-action" type="submit">加入计划</button>
+              </form>
+            </div>
+            <div class="date-list" id="dateList" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <section class="wishes" id="wishes">
+          <div class="section-heading">
+            <p>Wish List</p>
+            <h2>把想一起完成的事，放在看得见的地方。</h2>
+          </div>
+          <div class="wish-board" id="wishBoard"></div>
+        </section>
+
+        <section class="letters" id="letters">
+          <div class="section-heading">
+            <p>Little Letters</p>
+            <h2>今天想对她说什么？</h2>
+          </div>
+          <form class="letter-box" id="letterForm">
+            <textarea id="letterInput" maxlength="80" placeholder="比如：今天路过花店，第一反应是想买给你。"></textarea>
+            <div class="letter-actions">
+              <span id="charCount">0 / 80</span>
+              <button class="primary-action" type="submit">贴到墙上</button>
+            </div>
+          </form>
+          <div class="note-wall" id="noteWall" aria-live="polite"></div>
+        </section>
+      </main>
+    </div>
+    <script src="./config.js"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>
